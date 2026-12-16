@@ -4,14 +4,19 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean": "rimraf docs",
+    "clear": "npm run clean && rimraf node_modules",
+    "prebuild": "npm run clean",
+    "build": "webpack --mode production",
+    "start": "webpack serve --open",
+    "demo": "set PORT=8080 && serve docs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/raabanceu/teams-networking.git"
   },
   "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -21,11 +26,11 @@
   "devDependencies": {
     "css-loader": "^7.1.5",
     "html-loader": "^5.1.0",
-    "html-webpack-plugin": "^5.3.1",
+    "html-webpack-plugin": "^5.6.8",
     "style-loader": "^4.0.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.3",
-    "webpack-dev-server": "^6.2.1"
+    "webpack-dev-server": "^6.4.0"
   },
   "dependencies": {
     "accepts": "^2.0.0",
@@ -62,8 +67,8 @@
     "content-type": "^2.1.0",
     "cookie": "^0.7.2",
     "cookie-signature": "^1.2.2",
-    "css-select": "^2.0.2",
-    "css-what": "^2.1.3",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
     "debug": "^2.6.9",
     "default-browser": "^5.5.1",
     "default-browser-id": "^5.0.1",
@@ -153,7 +158,7 @@
     "negotiator": "^0.6.5",
     "no-case": "^3.0.4",
     "node-releases": "^2.0.69",
-    "nth-check": "^1.0.2",
+    "nth-check": "^3.0.1",
     "object-inspect": "^1.14.0",
     "on-finished": "^2.4.2",
     "on-headers": "^1.1.0",
@@ -176,7 +181,7 @@
     "postcss-selector-parser": "^7.2.1",
     "postcss-value-parser": "^4.2.0",
     "powershell-utils": "^0.2.1",
-    "pretty-error": "^2.1.2",
+    "pretty-error": "^1.1.2",
     "proxy-addr": "^2.0.8",
     "pvtsutils": "^1.3.6",
     "pvutils": "^1.2.0",
@@ -188,7 +193,7 @@
     "rechoir": "^1.0.0",
     "reflect-metadata": "^0.2.2",
     "relateurl": "^0.2.7",
-    "renderkid": "^2.0.5",
+    "renderkid": "^0.2.1",
     "require-from-string": "^2.0.2",
     "router": "^2.3.0",
     "run-applescript": "^7.1.0",
